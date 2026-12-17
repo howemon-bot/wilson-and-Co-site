@@ -1,5 +1,5 @@
 // Copy and image order from https://wilsonandco.es/ (Oct 2026).
-// The hero is the oldest photograph (Wandsworth, 2020). The project strip
+// The hero opens on the Japandi living room in Clot. The project strip
 // follows the homepage: oldest work first, newest last. Gallery files are
 // listed in the order the live project pages show them, so the first
 // picture in each gallery is the one the site leads with.
@@ -12,6 +12,8 @@ export const company = {
   city: 'Barcelona',
   instagram: 'https://www.instagram.com/wilson.andco/',
   whatsapp: 'https://wa.me/34662395047',
+  // Shown in Contact, the menu and the footer. The same number as WhatsApp (Rohan).
+  phone: { label: '+34 662 395 047', href: 'tel:+34662395047' },
   // Aviso legal (LSSI): who runs the site.
   owner: { name: 'Monica Howe Montesinos', nif: '46980326C', city: 'Barcelona', email: 'monica@wilsonandco.es' },
 };
@@ -32,21 +34,21 @@ export type HeroSlide = {
   zoom: number;
 };
 
-// Slides that move on their own, in this order. Add retouched project
+// Slides that move on their own, in this order. A Barcelona home comes first. Add retouched project
 // photographs here.
 export const heroSlides: HeroSlide[] = [
-  {
-    image: '/images/hero-wandsworth.jpg',
-    alt: 'Classical Beauty: the renovated house in Wandsworth at dusk, seen from the garden',
-    caption: 'Garden Extension, Wandsworth',
-    focus: '50% 60%',
-    zoom: 1,
-  },
   {
     image: '/images/hero-japandi-clot-living.jpg',
     alt: 'The living room of the Japandi house in Clot: a terracotta sofa, a teak coffee table and a rattan chair under a skylight',
     caption: 'Japandi Living Room, Clot',
     focus: '35% 62%', // more of the right wall, the rattan chair still whole
+    zoom: 1,
+  },
+  {
+    image: '/images/hero-wandsworth.jpg',
+    alt: 'Classical Beauty: the renovated house in Wandsworth at dusk, seen from the garden',
+    caption: 'Garden Extension, Wandsworth',
+    focus: '50% 60%',
     zoom: 1,
   },
   {

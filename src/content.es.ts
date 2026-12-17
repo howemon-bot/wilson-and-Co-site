@@ -17,12 +17,12 @@ export const es = {
   // In the same order as heroSlides in content.ts.
   heroSlides: [
     {
-      alt: 'Belleza clásica: la casa reformada en Wandsworth al atardecer, vista desde el jardín',
-      caption: 'Ampliación con jardín, Wandsworth',
-    },
-    {
       alt: 'El salón de la casa japandi en el Clot: un sofá terracota, una mesa de centro de teca y una butaca de ratán bajo un lucernario',
       caption: 'Salón japandi, Clot',
+    },
+    {
+      alt: 'Belleza clásica: la casa reformada en Wandsworth al atardecer, vista desde el jardín',
+      caption: 'Ampliación con jardín, Wandsworth',
     },
     {
       alt: 'La terraza de la casa japandi en el Clot: sillas de ratán y una mesa de piedra bajo plantas trepadoras, vista a través de una puerta de vidrio con perfilería negra',

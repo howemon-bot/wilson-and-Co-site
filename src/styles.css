@@ -682,7 +682,7 @@ html.is-project-open { overflow: hidden; }
 .socials a { display: inline-flex; color: var(--ink); }
 
 /* Contact: one big address, then the three emails small. */
-.contact { padding: 0 40px clamp(4rem, 10vh, 6rem); }
+.contact { padding: 0 40px clamp(4rem, 10vh, 6rem); scroll-margin-top: 100px; } /* clear of the header */
 .contact-big {
   display: block;
   width: fit-content;
@@ -699,13 +699,68 @@ html.is-project-open { overflow: hidden; }
 .contact-big:hover { color: var(--teal); }
 .contact ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 2rem);
   font-size: var(--t-small);
 }
 .contact li { padding-top: 0.9rem; border-top: 1px solid var(--line); }
 .contact li p { margin-bottom: 0.35rem; color: #6b6b6b; }
 .contact-arrow { display: none; }
+
+/* "Talk to us about your home" and the form's Send: underlined words, no button. */
+.talk {
+  display: inline-block;
+  padding: 0.35em 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-body);
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+.talk:hover { color: var(--teal); }
+.talk:disabled { opacity: 0.5; cursor: default; }
+.hero-intro .talk { margin-top: 1.4rem; }
+.project-talk { padding: 0 40px clamp(3rem, 9vh, 5.5rem); text-align: center; }
+.project-talk .talk { font-family: var(--font-display); font-size: var(--t-project); }
+
+/* The form: a line under each field, like the rest of the page. */
+.contact-form {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 2vw, 2rem);
+  margin-bottom: clamp(3rem, 9vh, 5.5rem);
+}
+.contact-form label { display: block; }
+.contact-form label span { display: block; font-size: var(--t-small); color: #6b6b6b; }
+.contact-form .is-wide, .contact-send, .contact-status { grid-column: 1 / -1; }
+.contact-form label input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form label input:focus,
+.contact-form textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 1px 0 var(--teal); }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-send { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 2rem; }
+.contact-note { font-size: var(--t-label); color: #6b6b6b; }
+.contact-status:empty { display: none; }
 
 /* Footer: a calm teal block in cream; the content sits at the bottom. */
 .site-footer {
@@ -728,13 +783,14 @@ html.is-project-open { overflow: hidden; }
 /* Barcelona on the left, level with the top of the email; email above Instagram on the right. */
 .footer-place {
   grid-column: 1 / span 6;
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
   font-family: var(--font-display);
   font-size: var(--t-project);
   line-height: 1.15;
 }
 .footer-email { grid-column: 9 / span 4; grid-row: 1; justify-self: end; }
-.footer-social { grid-column: 9 / span 4; grid-row: 2; justify-self: end; }
+.footer-phone { grid-column: 9 / span 4; grid-row: 2; justify-self: end; }
+.footer-social { grid-column: 9 / span 4; grid-row: 3; justify-self: end; }
 .footer-link {
   width: fit-content;
   font-size: var(--t-small);
@@ -880,7 +936,7 @@ html.is-project-open { overflow: hidden; }
   .projects .projects-label { position: static; }
   .project-card { top: 84px; height: 72svh; min-height: 360px; }
   .project-card + .project-card { margin-top: 16px; }
-  .card-meta { left: 14px; right: 14px; top: 12px; grid-template-columns: auto 1fr auto; }
+  .card-meta { left: 14px; right: 14px; top: 12px; grid-template-columns: auto 1fr auto; gap: 0.75rem; font-size: 0.875rem; }
   .card-meta span:nth-child(2) { display: none; }
   .card-title { left: 14px; right: 14px; bottom: 16px; }
   .project-photos { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding-inline: 20px; }
@@ -900,7 +956,10 @@ html.is-project-open { overflow: hidden; }
   .footer-main { row-gap: 0.75rem; }
   .footer-place { grid-column: 1 / -1; grid-row: 1; margin-bottom: 1rem; }
   .footer-email { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .footer-social { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  .footer-phone { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  .footer-social { grid-column: 1 / -1; grid-row: 4; justify-self: start; }
+  .contact-form { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .project-talk { padding-inline: 20px; }
   .team, .contact { padding-inline: 20px; }
   /* Phones: the label's line is enough; no second line under it. */
   .team-body, .quotes-body { padding-top: 0; border-top: 0; }

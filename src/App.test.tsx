@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { asset } from './asset';
@@ -14,7 +14,8 @@ describe('App', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('opens on the oldest photograph, then the studio line', () => {
+  it('opens on the Barcelona living room, then the studio line', () => {
+    expect(heroSlides[0].image).toContain('japandi-clot-living');
     expect(document.querySelector('.hero .slide.is-active img')).toHaveAttribute('src', asset(heroSlides[0].image));
     expect(screen.getByRole('heading', { level: 1, name: hero.heading })).toBeInTheDocument();
   });
@@ -128,6 +129,52 @@ describe('App', () => {
     for (const link of screen.getAllByRole('link', { name: 'Instagram' })) {
       expect(link).toHaveAttribute('href', company.instagram);
     }
+  });
+
+  it('shows the phone number in the menu, the contact section and the footer', async () => {
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Open menu' }));
+    const links = screen.getAllByRole('link', { name: company.phone.label });
+    expect(links).toHaveLength(3);
+    for (const l of links) expect(l).toHaveAttribute('href', company.phone.href);
+  });
+
+  it('says which homes were renovated', () => {
+    const kinds = [...document.querySelectorAll('.card-meta span:last-child')].map((e) => e.textContent);
+    expect(kinds.filter((k) => k === 'Interior design, renovation')).toHaveLength(3);
+  });
+
+  it('leads with a testimonial in the language of the page', async () => {
+    const first = () => document.querySelector('.quotes figure.is-active blockquote');
+    expect(first()).toHaveAttribute('lang', 'en');
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Español' }));
+    expect(first()).toHaveAttribute('lang', 'es');
+  });
+
+  it('goes from a project to the contact form', async () => {
+    const user = userEvent.setup();
+    const scroll = vi.fn();
+    document.getElementById('contact')!.scrollIntoView = scroll;
+    await user.click(screen.getByRole('button', { name: /^Japandi Calm, open project/ }));
+    await user.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Talk to us about your home' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await waitFor(() => expect(scroll).toHaveBeenCalled());
+  });
+
+  it('sends the form, and gives the email address if it fails', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: false, json: async () => ({ ok: false }) });
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetchMock);
+    const form = document.querySelector('.contact-form') as HTMLElement;
+    await user.type(within(form).getByLabelText('Name'), 'Ana');
+    await user.type(within(form).getByLabelText('Email'), 'ana@example.com');
+    await user.type(within(form).getByLabelText('Tell us about your home'), 'A flat in Gràcia');
+    await user.click(within(form).getByRole('button', { name: 'Send' }));
+    expect(await within(form).findByRole('link', { name: 'hola@wilsonandco.es' })).toBeInTheDocument();
+    expect(within(form).getByLabelText('Name')).toHaveValue('Ana'); // nothing is lost
+    await user.click(within(form).getByRole('button', { name: 'Send' }));
+    expect(await within(form).findByText(/^Thank you/)).toBeInTheDocument();
+    vi.unstubAllGlobals();
   });
 
   it('switches the whole page to Spanish with EN | ES', async () => {

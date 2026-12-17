@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
 import { company } from '../content';
 import { useLang } from '../i18n';
-import { InstagramIcon, MailIcon } from './Icons';
+import { InstagramIcon, MailIcon, PhoneIcon } from './Icons';
 
 const links = [
   { href: '#projects', key: 'projects' },
@@ -120,6 +120,13 @@ export function Header() {
                 </a>
               </p>
             ))}
+            <p>
+              <span className="menu-topic">{t.phone}</span>
+              <a href={company.phone.href}>
+                <PhoneIcon />
+                {company.phone.label}
+              </a>
+            </p>
             <p>
               <span className="menu-topic">{company.city}</span>
               <a href={company.instagram} target="_blank" rel="noreferrer">

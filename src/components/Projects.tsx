@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { type Project, type RowKind } from '../content';
+import { allProjects, type Project, type RowKind } from '../content';
 import { useLang } from '../i18n';
 import { Img } from './Img';
 import { withItalics } from '../italics';
@@ -54,10 +54,14 @@ function autoRows(images: string[], numbers: number[], featured: number[]): Row[
   return rows;
 }
 
-// Home card details: the neighbourhood and the main kind of work.
+// Home card details: the neighbourhood and the main kind of work. Homes we
+// renovated say so.
 const place = (p: Project) => (p.location ?? '').split(',')[0];
-const kind = (p: Project, interiorDesign: string) =>
-  p.categories.includes(interiorDesign) ? interiorDesign : p.categories.slice(0, 2).join(', ');
+const renovated = new Set(allProjects.filter((p) => p.categories.includes('Full renovation')).map((p) => p.slug));
+const kind = (p: Project, interiorDesign: string, renovation: string) => {
+  if (!p.categories.includes(interiorDesign)) return p.categories.slice(0, 2).join(', ');
+  return renovated.has(p.slug) ? `${interiorDesign}, ${renovation.toLowerCase()}` : interiorDesign;
+};
 
 function ProjectPage({ project, onClose, onGo }: { project: Project; onClose: () => void; onGo: (p: Project) => void }) {
   const { lang, t, c } = useLang();
@@ -140,6 +144,20 @@ function ProjectPage({ project, onClose, onGo }: { project: Project; onClose: ()
           </div>
         ))}
       </div>
+      <p className="project-talk">
+        <a
+          className="talk"
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            onClose();
+            // Once the project has closed and given the focus back.
+            window.setTimeout(() => document.getElementById('contact')?.scrollIntoView(), 50);
+          }}
+        >
+          {t.talk}
+        </a>
+      </p>
       <nav className="project-pager" aria-label={t.moreProjects}>
         <button type="button" onClick={() => onGo(prev)}>
           <PagerArrow dir="left" />
@@ -175,7 +193,7 @@ export function Projects() {
               <span>{String(i + 1).padStart(2, '0')}</span>
               <span>{p.title}</span>
               <span>{place(p)}</span>
-              <span>{kind(p, t.interiorDesign)}</span>
+              <span>{kind(p, t.interiorDesign, t.renovation)}</span>
             </div>
             <div className="card-title">
               <h3>{p.title}</h3>

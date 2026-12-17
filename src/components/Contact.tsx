@@ -1,3 +1,5 @@
+import { company } from '../content';
+import { ContactForm } from './ContactForm';
 import { OutArrow } from './Icons';
 import { useLang } from '../i18n';
 
@@ -15,6 +17,7 @@ export function Contact() {
         <span>{user}@</span>
         <span>{domain}</span>
       </a>
+      <ContactForm />
       <ul>
         {contacts.map((c) => (
           <li key={c.email}>
@@ -25,6 +28,13 @@ export function Contact() {
             </a>
           </li>
         ))}
+        <li>
+          <p>{t.phone}</p>
+          <a className="link" href={company.phone.href}>
+            {company.phone.label}
+            <OutArrow className="out-arrow contact-arrow" />
+          </a>
+        </li>
       </ul>
     </section>
   );

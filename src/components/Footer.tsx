@@ -1,5 +1,5 @@
 import { company, contacts } from '../content';
-import { InstagramIcon, MailIcon, OutArrow } from './Icons';
+import { InstagramIcon, MailIcon, OutArrow, PhoneIcon } from './Icons';
 import { useLang } from '../i18n';
 import { openConsent } from '../analytics';
 
@@ -14,6 +14,10 @@ export function Footer() {
         <a className="footer-link footer-email" href={`mailto:${general.email}`}>
           <MailIcon />
           {general.email} <OutArrow />
+        </a>
+        <a className="footer-link footer-phone" href={company.phone.href}>
+          <PhoneIcon />
+          {company.phone.label} <OutArrow />
         </a>
         <a className="footer-link footer-social" href={company.instagram} target="_blank" rel="noreferrer">
           <InstagramIcon />

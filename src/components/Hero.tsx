@@ -21,7 +21,12 @@ export function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-text">
         <h1 id="hero-title">{hero.heading}</h1>
-        <p>{withItalics(hero.text)}</p>
+        <div className="hero-intro">
+          <p>{withItalics(hero.text)}</p>
+          <a className="talk" href="#contact">
+            {t.talk}
+          </a>
+        </div>
       </div>
       <div className="hero-media" aria-roledescription="carousel" aria-label={t.heroCarousel}>
         {heroSlides.map((s, i) => (

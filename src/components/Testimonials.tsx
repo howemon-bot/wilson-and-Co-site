@@ -15,12 +15,20 @@ function Arrow({ dir }: { dir: 'left' | 'right' }) {
   );
 }
 
+// Quotes in the visitor's language come first; otherwise the order in content.ts.
+const inOrder = (lang: string) => [
+  ...testimonials.filter((q) => q.lang === lang),
+  ...testimonials.filter((q) => q.lang !== lang),
+];
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function Testimonials() {
-  const { t: ui } = useLang();
+  const { t: ui, lang } = useLang();
+  const quotes = inOrder(lang);
   const [index, setIndex] = useState(0);
-  const count = testimonials.length;
+  const count = quotes.length;
+  useEffect(() => setIndex(0), [lang]);
 
   // Moves on slowly by itself; any click restarts the wait.
   useEffect(() => {
@@ -39,7 +47,7 @@ export function Testimonials() {
       </h2>
       <div className="quotes-body">
         <div className="quotes-stack">
-        {testimonials.map((t, i) => (
+        {quotes.map((t, i) => (
           <figure key={t.name} className={i === index ? 'is-active' : undefined} aria-hidden={i !== index}>
             <p className="quote-highlight" lang={t.lang} aria-hidden="true">
               “{t.highlight}”

@@ -3,7 +3,8 @@
 //
 // Enquiries are counted as clicks on an email, WhatsApp or phone link:
 //   contact_email, contact_whatsapp, contact_phone
-// Mark contact_email as a key event in Analytics and import it into Google Ads.
+// and as contact_form when the form is sent.
+// Mark contact_form, contact_phone and contact_email as key events in Analytics and import them into Google Ads.
 
 export const GA_ID = 'G-JFY3K7BV0W';
 // Google Ads tag (AW-…). Leave empty: conversions come from Analytics for now.
@@ -111,6 +112,11 @@ function onClick(e: MouseEvent) {
     link_location: section?.id || section?.tagName.toLowerCase() || 'page',
     language: document.documentElement.lang,
   });
+}
+
+// Call when the contact form has been sent.
+export function trackForm() {
+  if (loaded) gtag('event', 'contact_form', { language: document.documentElement.lang });
 }
 
 // Call once when the page starts.
